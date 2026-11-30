@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>devxy/renovate-config"]
+  "extends": ["local>devxy/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Hold TypeScript at 6.x: Twoslash and astro check load TypeScript as a library, and TypeScript 7.0 ships no programmatic API. Lift this once TypeScript 7.1 is stable and those tools accept ^7 in their peerDependencies.",
+      "matchManagers": ["bun", "npm"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    }
+  ]
 }

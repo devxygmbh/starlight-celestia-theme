@@ -4,6 +4,7 @@ import type { AstroConfig } from "astro";
 import remarkCustomHeaderId from "remark-custom-header-id";
 
 import { createShikiConfig } from "./shiki-config";
+import { wrapSitemapIntegration } from "./sitemap";
 import type { MultiSidebarOptions, ThemeCelestiaOptions } from "./user-options";
 import { vitePluginUserConfig } from "./virtual-user-config";
 
@@ -34,7 +35,8 @@ export default function starlightCelestiaTheme(options: ThemeCelestiaOptions = {
   return {
     name: "starlight-theme-celestia",
     hooks: {
-      "config:setup": async ({ config, updateConfig, addIntegration, astroConfig }) => {
+      "config:setup": async ({ config, updateConfig, addIntegration, addRouteMiddleware, astroConfig }) => {
+        const versionCanonical = options.versionCanonical ?? true;
         let useTailwind: boolean;
 
         if (options.stylingSystem === "css") {
@@ -70,6 +72,10 @@ export default function starlightCelestiaTheme(options: ThemeCelestiaOptions = {
 
         updateConfig(newConfig);
 
+        if (versionCanonical) {
+          addRouteMiddleware({ entrypoint: "starlight-theme-celestia/route-middleware" });
+        }
+
         addIntegration({
           name: "starlight-theme-celestia-integration",
           hooks: {
@@ -91,10 +97,14 @@ export default function starlightCelestiaTheme(options: ThemeCelestiaOptions = {
                       nav: options.nav,
                       multiSidebar: options.multiSidebar,
                       rootHref: astroConfig.root.toString(),
+                      latestVersion: options.latestVersion,
                     }),
                   ],
                 },
               });
+            },
+            "astro:config:done": ({ config }) => {
+              if (versionCanonical) wrapSitemapIntegration(config);
             },
           },
         });

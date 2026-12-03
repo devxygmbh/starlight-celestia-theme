@@ -14,6 +14,7 @@
     ".": "./src/index.ts",
     "./*.css": "./lib/*.css",
     "./components": "./src/components/index.ts",
+    "./route-middleware": "./src/route-middleware.ts",
     "./components/*.astro": "./src/components/*.astro"
   },
   "files": [

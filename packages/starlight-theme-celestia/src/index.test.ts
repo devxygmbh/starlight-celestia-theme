@@ -14,6 +14,7 @@ type ConfigSetupOptions = Parameters<ConfigSetupHook>[0];
 async function setupConfig(
   options: ThemeCelestiaOptions = {},
   components: StarlightUserConfig["components"] = {},
+  middlewares: { entrypoint: string }[] = [],
 ): Promise<Partial<StarlightUserConfig>> {
   const hook = starlightCelestiaTheme(options).hooks["config:setup"];
 
@@ -29,6 +30,9 @@ async function setupConfig(
       updated = config;
     },
     addIntegration: () => {},
+    addRouteMiddleware: (middleware: { entrypoint: string }) => {
+      middlewares.push(middleware);
+    },
     astroConfig: { root: new URL("file:///project/"), vite: {} },
   } as unknown as ConfigSetupOptions);
 
@@ -69,6 +73,7 @@ async function setupMarkdown(markdown: AstroUserConfig["markdown"] = {}) {
     addIntegration: (value: AstroIntegration) => {
       integration = value;
     },
+    addRouteMiddleware: () => {},
     astroConfig: { root: new URL("file:///project/"), vite: {} },
   } as unknown as ConfigSetupOptions);
 
@@ -123,4 +128,18 @@ test("the theme preserves an existing unified processor and shared Markdown sett
   expect(processor.options.gfm).toBe(false);
   expect(processor.options.smartypants).toBe(false);
   expect(markdown.syntaxHighlight).toBe(false);
+});
+
+test("the version canonical route middleware is registered by default", async () => {
+  const middlewares: { entrypoint: string }[] = [];
+  await setupConfig({}, {}, middlewares);
+
+  expect(middlewares).toEqual([{ entrypoint: "starlight-theme-celestia/route-middleware" }]);
+});
+
+test("the version canonical route middleware can be turned off", async () => {
+  const middlewares: { entrypoint: string }[] = [];
+  await setupConfig({ versionCanonical: false }, {}, middlewares);
+
+  expect(middlewares).toEqual([]);
 });

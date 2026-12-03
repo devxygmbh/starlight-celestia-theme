@@ -49,6 +49,32 @@ export interface ThemeCelestiaOptions {
    * @default "detect"
    */
   stylingSystem?: "css" | "tailwind" | "detect";
+
+  /**
+   * Point the canonical URL of every page in an older or prerelease `starlight-versions` version
+   * at the same page in the latest stable version, when that page exists, and leave those pages
+   * out of the sitemap.
+   * Pages that only exist in an older version keep their self-referencing canonical URL.
+   *
+   * Set to `false` to keep Starlight's self-referencing canonical URL on every page.
+   *
+   * @default true
+   */
+  versionCanonical?: boolean;
+
+  /**
+   * The latest stable version that older and prerelease versions point their canonical URL at.
+   *
+   * - A `starlight-versions` slug, such as `"v7-3"`, selects that versioned directory.
+   * - `"current"` selects the unversioned (root) docs.
+   *
+   * When unset, the root docs are the latest version if they hold any page besides the index and
+   * 404 pages; otherwise the highest semver-like version slug (`v7-3` over `v7-2`) is used, and
+   * non-numeric slugs such as `dev`, `next` or `main` are never picked.
+   *
+   * @default undefined
+   */
+  latestVersion?: string;
 }
 
 /**
@@ -58,4 +84,5 @@ export interface ConfigSerialized {
   nav?: NavItem[];
   multiSidebar?: MultiSidebarOptions;
   rootHref: string;
+  latestVersion?: string | undefined;
 }

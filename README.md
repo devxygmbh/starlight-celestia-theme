@@ -58,6 +58,10 @@ starlightCelestiaTheme({
   ],
   // CSS delivery mode: 'detect' (default), 'css', or 'tailwind'
   stylingSystem: "detect",
+  // Point canonical URLs of older versions at the latest version (default: true)
+  versionCanonical: true,
+  // Latest stable version slug, or "current" for the root docs (default: detected)
+  latestVersion: undefined,
 });
 ```
 
@@ -92,6 +96,34 @@ starlightVersions({
   versions: [{ slug: "v1", label: "v1.0" }],
 });
 ```
+
+#### Canonical URLs across versions
+
+Search engines see the same page in several versions as duplicates and pick a canonical URL themselves, often an older version.
+The theme therefore points the `<link rel="canonical">` (and `og:url`) of every page in an older or prerelease version at the same page in the latest stable version, when that page exists.
+Pages that only exist in an older version keep their self-referencing canonical URL, and no `noindex` is added.
+
+Every page whose canonical URL points elsewhere is also left out of the sitemap, because a sitemap should only list canonical URLs.
+This works for the sitemap Starlight adds automatically and for an `@astrojs/sitemap` integration you configured yourself, without adding a second one.
+
+The latest stable version is resolved at build time:
+
+1. The `latestVersion` option wins when set: a `starlight-versions` slug selects that versioned directory, and `"current"` selects the unversioned (root) docs.
+2. Otherwise the unversioned docs are the latest version when they hold any page besides the index and 404 pages, which is the default `starlight-versions` layout.
+3. Otherwise the highest semver-like version slug is the latest version (`v7-3` over `v7-2` and `v6-12`), and non-numeric slugs such as `dev`, `next` or `main` are never picked.
+   This covers sites that keep every version, including the latest, in its own directory and redirect the root to it.
+
+```js
+starlightCelestiaTheme({
+  // pin the latest stable version instead of detecting it
+  latestVersion: "v7-3",
+  // or turn the canonical rewrite and sitemap filtering off
+  versionCanonical: false,
+});
+```
+
+Canonical URLs require the Astro `site` option.
+Canonical URLs set in a page's frontmatter `head` are left untouched.
 
 ## Development
 

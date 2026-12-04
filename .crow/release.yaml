@@ -21,7 +21,7 @@ steps:
       - cat CHANGELOG.md
 
   "Bump version":
-    image: cr.codefloe.com/docker.io/library/alpine:3.24
+    image: cr.codefloe.com/docker.io/library/alpine:3.25
     commands:
       - apk add -q --no-cache sed
       - VERSION="${CI_COMMIT_TAG#v}"

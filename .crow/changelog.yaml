@@ -16,7 +16,7 @@ steps:
     environment:
       ISSUE_TOKEN:
         from_secret: codefloe_issue_rw_token_devxy_bot
-    image: cr.codefloe.com/docker.io/thegeeklab/git-sv:3.0.7
+    image: cr.codefloe.com/docker.io/thegeeklab/git-sv:3.0.8
     commands: |
       apk add -q --no-cache curl jq sed
 

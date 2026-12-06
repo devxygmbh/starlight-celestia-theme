@@ -12,7 +12,7 @@ labels:
 
 steps:
   changelog:
-    image: cr.codefloe.com/docker.io/thegeeklab/git-sv:3.0.7
+    image: cr.codefloe.com/docker.io/thegeeklab/git-sv:3.0.8
     commands:
       - apk add --no-cache -q sed
       - git sv current-version

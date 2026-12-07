@@ -17,7 +17,7 @@ labels:
 
 steps:
   - name: scan
-    image: cr.codefloe.com/docker.io/aquasec/trivy:0.76.2
+    image: cr.codefloe.com/docker.io/aquasec/trivy:0.77.0
     environment:
       TRIVY_DISABLE_VEX_NOTICE: true
       SKIP_DIRS: node_modules

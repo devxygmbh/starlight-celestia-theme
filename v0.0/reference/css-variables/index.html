@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-zsuzddhp><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>CSS Variables | Celestia Theme</title><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.14"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="CSS Variables"/><meta property="og:type" content="article"/><meta property="og:locale" content="en"/><meta property="og:description" content="All CSS custom properties used by the theme."/><meta property="og:site_name" content="Celestia Theme"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="All CSS custom properties used by the theme."/><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.D_Dgiojz.js"></script><script>
+  // Sidebar/tab override CSS that must persist across View Transitions.
+  var celestiaOverrideCSS = `
+    .sidebar-content a {
+      transition: none !important;
+      background-color: transparent !important;
+      background: none !important;
+    }
+    .sidebar-content a[aria-current="page"] {
+      color: var(--sl-color-white) !important;
+      border-left: 2px solid var(--sl-color-accent-high) !important;
+      border-radius: 0 !important;
+      padding-left: 0.5em !important;
+    }
+    [role="tablist"] [role="tab"] {
+      border: none !important;
+      box-shadow: inset 0 -1px 0 var(--sl-color-gray-5) !important;
+    }
+    [role="tablist"] [role="tab"][aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 var(--sl-color-accent-high) !important;
+    }
+  `;
+
+  function ensureCelestiaOverrides() {
+    if (!document.getElementById('celestia-sidebar-overrides')) {
+      var s = document.createElement('style');
+      s.id = 'celestia-sidebar-overrides';
+      s.textContent = celestiaOverrideCSS;
+      document.head.prepend(s);
+    }
+  }
+
+  // Inject immediately
+  ensureCelestiaOverrides();
+
+  // Preserve during View Transition swaps: copy the style element into the
+  // new document before Astro replaces the current one.
+  document.addEventListener('astro:before-swap', function(e) {
+    var existing = document.getElementById('celestia-sidebar-overrides');
+    if (existing && e.newDocument) {
+      e.newDocument.head.prepend(existing.cloneNode(true));
+    }
+  });
+
+  // Fallback: re-inject after swap in case the above didn't fire
+  document.addEventListener('astro:after-swap', ensureCelestiaOverrides);
+
+  window.StarlightThemeProvider = (() => {
+    const storedTheme =
+      typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const theme =
+      storedTheme ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+    // Set theme immediately before any styles load
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+
+    // Add class to prevent transitions during initial load
+    document.documentElement.classList.add('loading');
+
+    // Disable transitions temporarily to prevent color flash on load
+    const style = document.createElement('style');
+    style.textContent = `
+      .loading *, .loading *::before, .loading *::after {
+        transition: none !important;
+        animation-duration: 0s !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Re-enable transitions after page is fully loaded
+    const enableTransitions = () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove('loading');
+          style.remove();
+        });
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enableTransitions);
+    } else {
+      enableTransitions();
+    }
+
+    return {
+      updatePickers(theme) {
+        if (theme === undefined) {
+          var stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+          theme = stored || 'auto';
+        }
+        document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+          const select = picker.querySelector('select');
+          if (select) select.value = theme;
+        });
+      },
+    };
+  })();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.DY00qNR5.css"><style>@layer starlight.components{.card[data-astro-cid-ziqzppuu]{--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card[data-astro-cid-ziqzppuu]:nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card[data-astro-cid-ziqzppuu]:nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card[data-astro-cid-ziqzppuu]:nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card[data-astro-cid-ziqzppuu]:nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title[data-astro-cid-ziqzppuu]{font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card[data-astro-cid-ziqzppuu] .icon[data-astro-cid-ziqzppuu]{border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card[data-astro-cid-ziqzppuu] .body[data-astro-cid-ziqzppuu]{font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}.card-grid[data-astro-cid-i7zw4n7t]{grid-template-columns:100%;gap:1rem;display:grid}.card-grid[data-astro-cid-i7zw4n7t]>*{margin-top:0!important}@media (width>=50rem){.card-grid[data-astro-cid-i7zw4n7t]{grid-template-columns:1fr 1fr;gap:1.5rem}.stagger[data-astro-cid-i7zw4n7t]{--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger[data-astro-cid-i7zw4n7t]>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components.icon{svg[data-astro-cid-ktx5nbar]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/_astro/page.DxxK05Nl.js"></script></head><body data-astro-cid-zsuzddhp><a class="sl-skip-link" href="#_top" data-astro-cid-adfbca7r>Skip to content</a><div class="flex min-h-screen flex-col" data-astro-cid-ncisetrm><header class="fixed inset-0 z-(--sl-z-index-navbar) box-border h-(--sl-nav-height) w-full border-0 border-b border-solid border-(--sl-color-hairline) bg-(--sl-color-bg-nav) px-(--sl-nav-pad-x) py-(--sl-nav-pad-y) backdrop-blur" data-astro-cid-ncisetrm><div class="header-bar" data-astro-cid-fhcmvnph><div class="header-start" data-astro-cid-fhcmvnph><div class="-m-3 overflow-clip p-3 flex min-w-0" data-astro-cid-fhcmvnph><div class="site-title-wrapper" data-astro-cid-h5qupmjm><a href="/" class="site-title sl-flex" data-astro-cid-h5qupmjm><img alt src="/logo.svg" class="celestia-logo" data-astro-cid-h5qupmjm><span translate="no" data-astro-cid-h5qupmjm>Celestia Theme</span></a><starlight-version-select data-astro-cid-hqjpvptf="true"><label data-astro-cid-hqjpvptf><span class="sr-only" data-astro-cid-hqjpvptf>Select version</span><svg class="icon label-icon" data-astro-cid-hqjpvptf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-ktx5nbar><path d="M21.17 2.06A13.1 13.1 0 0 0 19 1.87a12.94 12.94 0 0 0-7 2.05 12.94 12.94 0 0 0-7-2 13.1 13.1 0 0 0-2.17.19 1 1 0 0 0-.83 1v12a1 1 0 0 0 1.17 1 10.9 10.9 0 0 1 8.25 1.91l.12.07h.11a.91.91 0 0 0 .7 0h.11l.12-.07A10.899 10.899 0 0 1 20.83 16 1 1 0 0 0 22 15V3a1 1 0 0 0-.83-.94ZM11 15.35a12.87 12.87 0 0 0-6-1.48H4v-10c.333-.02.667-.02 1 0a10.86 10.86 0 0 1 6 1.8v9.68Zm9-1.44h-1a12.87 12.87 0 0 0-6 1.48V5.67a10.86 10.86 0 0 1 6-1.8c.333-.02.667-.02 1 0v10.04Zm1.17 4.15a13.098 13.098 0 0 0-2.17-.19 12.94 12.94 0 0 0-7 2.05 12.94 12.94 0 0 0-7-2.05c-.727.003-1.453.066-2.17.19A1 1 0 0 0 2 19.21a1 1 0 0 0 1.17.79 10.9 10.9 0 0 1 8.25 1.91 1 1 0 0 0 1.16 0A10.9 10.9 0 0 1 20.83 20a1 1 0 0 0 1.17-.79 1 1 0 0 0-.83-1.15Z"/></svg><select value="v0.0" autocomplete="off" data-astro-cid-hqjpvptf><option selected value="/v0.0/reference/css-variables/" data-astro-cid-hqjpvptf>v0.0</option></select><svg class="icon caret-icon" data-astro-cid-hqjpvptf="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-ktx5nbar><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-version-select><script type="module">customElements.get(`starlight-version-select`)||customElements.define(`starlight-version-select`,class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(globalThis.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}});</script></div></div><nav class="flex flex-row gap-4 overflow-x-auto py-3 pr-4 pl-4 text-sm font-medium max-md:**:hidden xl:gap-6 xl:pl-6" data-astro-cid-fhcmvnph></nav></div><div class="header-center print:hidden" data-astro-cid-fhcmvnph><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-kbngmbmd="true"><button class="flex size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90 md:h-9 md:w-full md:max-w-88 md:rounded-md md:border md:border-solid md:border-(--sl-color-gray-5) md:p-2 md:text-(--sl-color-text) md:transition-colors md:hover:bg-gray-400/10" data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-kbngmbmd><svg width="1em" height="1em" viewBox="0 0 24 24" class="size-4" data-astro-cid-kbngmbmd="true"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34" /><circle cx="11" cy="11" r="8" /></g></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-kbngmbmd>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none;" data-astro-cid-kbngmbmd><kbd data-astro-cid-kbngmbmd>Ctrl</kbd><kbd data-astro-cid-kbngmbmd>K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" data-astro-cid-kbngmbmd><div class="dialog-frame sl-flex" data-astro-cid-kbngmbmd><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-kbngmbmd>Cancel</button><div class="search-container" data-astro-cid-kbngmbmd><div id="starlight__search" data-astro-cid-kbngmbmd></div></div></div></dialog></site-search><script>
+  ;(() => {
+    const openBtn = document.querySelector('button[data-open-modal]')
+    const shortcut = openBtn?.querySelector('kbd')
+    if (!openBtn || !(shortcut instanceof HTMLElement)) return
+    const platformKey = shortcut.querySelector('kbd')
+    if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+      platformKey.textContent = '⌘'
+      openBtn.setAttribute('aria-keyshortcuts', 'Meta+K')
+    }
+    shortcut.style.display = ''
+  })()
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.7S1mtvGc.js"></script></div><div class="header-end" data-astro-cid-fhcmvnph><div class="hidden items-center gap-4 md:flex print:hidden" data-astro-cid-fhcmvnph><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><starlight-theme-select data-astro-cid-gw64qwb3="true"><button type="button" class="theme-toggle" aria-label="Toggle theme" data-theme="auto" data-astro-cid-gw64qwb3><svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-astro-cid-gw64qwb3><path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z" data-astro-cid-gw64qwb3></path></svg></button></starlight-theme-select><script>
+  (function() {
+    const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const theme = storedTheme || 'auto';
+
+    // Safe: These are hardcoded SVG paths, not user input
+    const themeIcons = {
+      auto: '<path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z"/>',
+      light: '<path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>',
+      dark: '<path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.4 6.35,17.41C9.37,20.43 14,20.54 17.33,17.97Z"/>'
+    };
+
+    var themeLabels = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+
+    var buttons = document.querySelectorAll('starlight-theme-select button');
+    buttons.forEach(function(button) {
+      button.dataset.theme = theme;
+      var icon = button.querySelector('.theme-icon');
+      if (icon) {
+        var svgContent = themeIcons[theme];
+        while (icon.firstChild) icon.removeChild(icon.firstChild);
+        var temp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        temp.innerHTML = svgContent;
+        while (temp.firstChild) icon.appendChild(temp.firstChild);
+      }
+      button.setAttribute('aria-label', 'Theme: ' + themeLabels[theme]);
+      button.style.visibility = 'visible';
+    });
+  })();
+</script><script>
+  if (typeof StarlightThemeProvider !== 'undefined' && StarlightThemeProvider.updatePickers) {
+    StarlightThemeProvider.updatePickers();
+  }
+</script><script type="module">var e=`starlight-theme`,t=[`auto`,`light`,`dark`],n={auto:`<path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z"/>`,light:`<path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>`,dark:`<path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.4 6.35,17.41C9.37,20.43 14,20.54 17.33,17.97Z"/>`},r={auto:`Auto`,light:`Light`,dark:`Dark`},i=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,a=()=>i(typeof localStorage<`u`&&localStorage.getItem(e));function o(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var s=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function c(e){return t[(t.indexOf(e)+1)%t.length]}function l(e,t){for(;e.firstChild;)e.removeChild(e.firstChild);let n=document.createElementNS(`http://www.w3.org/2000/svg`,`svg`);for(n.innerHTML=t;n.firstChild;)e.appendChild(n.firstChild)}function u(e){document.querySelectorAll(`starlight-theme-select button`).forEach(t=>{if(t instanceof HTMLButtonElement){t.dataset.theme=e;let i=t.querySelector(`.theme-icon`);i&&l(i,n[e]),t.setAttribute(`aria-label`,`Theme: ${r[e]}`)}});let t=e===`auto`?s():e;document.documentElement.dataset.theme=t,document.documentElement.style.colorScheme=t,o(e),globalThis.StarlightThemeProvider!==void 0&&globalThis.StarlightThemeProvider.updatePickers&&globalThis.StarlightThemeProvider.updatePickers(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{a()===`auto`&&u(`auto`)});var d=class extends HTMLElement{constructor(){super(),u(a());let e=this.querySelector(`button`);e&&e.addEventListener(`click`,()=>{u(c(i(e.dataset.theme)))})}};customElements.define(`starlight-theme-select`,d);</script></div><div class="flex items-center gap-2 md:hidden print:hidden" data-astro-cid-fhcmvnph><celestia-mobile-menu-toggle class="flex size-8 rounded-md p-2 text-(--sl-color-text) transition hover:bg-gray-400/30 focus-visible:outline-offset-1 active:scale-90 print:hidden" aria-label="Menu" aria-controls="starlight__sidebar"><div class="transition-transform [body[data-mobile-menu-expanded]_&amp;]:rotate-90"><svg width="1em" height="1em" viewBox="0 0 24 24" class="block [body[data-mobile-menu-expanded]_&amp;]:hidden"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h16M4 19h16" /></svg><svg width="1em" height="1em" viewBox="0 0 24 24" class="hidden [body[data-mobile-menu-expanded]_&amp;]:block"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12" /></svg></div></celestia-mobile-menu-toggle><script type="module" src="/_astro/MobileMenuToggle.astro_astro_type_script_index_0_lang.DYa-BkJz.js"></script></div></div></div></header><nav class="sidebar print:hidden" aria-label="Main" id="celestia-sidebar-nav" data-astro-cid-ncisetrm><div id="starlight__sidebar" class="celestia-scroll-container invisible md:visible [body[data-mobile-menu-expanded]_&amp;]:max-md:visible fixed top-(--sl-nav-height) bottom-0 left-0 z-(--sl-z-index-menu) overflow-y-auto border-0 border-solid bg-(--sl-color-black) max-md:w-full md:w-(--sl-sidebar-width)" data-astro-cid-ncisetrm><div class="sidebar-content flex h-full min-h-max flex-col px-(--sl-sidebar-pad-x) py-4" data-astro-cid-ncisetrm><celestia-multi-sidebar data-astro-cid-pxl6qbeh="true"><div class="tablist-wrapper celestia-scroll-container not-content" data-astro-cid-cffkwc2i><ul role="tablist" data-astro-cid-cffkwc2i><li role="presentation" data-astro-cid-cffkwc2i><a role="tab" id="celestia-sidebar-tab-0" href="#celestia-sidebar-panel-0" aria-selected="false" aria-controls="celestia-sidebar-panel-0" tabindex="-1" data-astro-cid-cffkwc2i><span data-astro-cid-cffkwc2i>Guide</span></a></li><li role="presentation" data-astro-cid-cffkwc2i><a role="tab" id="celestia-sidebar-tab-1" href="#celestia-sidebar-panel-1" aria-selected="true" aria-controls="celestia-sidebar-panel-1" tabindex="0" data-astro-cid-cffkwc2i><span data-astro-cid-cffkwc2i>Reference</span></a></li></ul></div><section id="celestia-sidebar-panel-0" role="tabpanel" aria-labelledby="celestia-sidebar-tab-0" hidden data-astro-cid-pxl6qbeh><sl-sidebar-state-persist data-hash="0510yqz" data-astro-cid-ln6lnlro="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-3ybit6s4><li data-astro-cid-3ybit6s4><a href="/v0.0/guide/getting-started/" class="large" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Getting Started</span></a></li><li data-astro-cid-3ybit6s4><details open data-astro-cid-3ybit6s4><summary data-astro-cid-3ybit6s4><span class="group-label" data-astro-cid-3ybit6s4><span class="large" data-astro-cid-3ybit6s4>Customization</span></span><svg class="caret" data-astro-cid-3ybit6s4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-ktx5nbar><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-3ybit6s4><li data-astro-cid-3ybit6s4><a href="/v0.0/guide/customization/" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Colors &amp; Typography</span></a></li><li data-astro-cid-3ybit6s4><a href="/v0.0/guide/code-blocks/" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Code Blocks</span></a></li></ul></details></li><li data-astro-cid-3ybit6s4><a href="/v0.0/guide/multi-sidebar/" class="large" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Multi-Sidebar</span></a></li><li data-astro-cid-3ybit6s4><a href="/v0.0/guide/versioning/" class="large" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Versioning</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="flex items-center justify-end gap-2 py-4 print:hidden"><starlight-theme-select data-astro-cid-gw64qwb3="true"><button type="button" class="theme-toggle" aria-label="Toggle theme" data-theme="auto" data-astro-cid-gw64qwb3><svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-astro-cid-gw64qwb3><path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z" data-astro-cid-gw64qwb3></path></svg></button></starlight-theme-select><script>
+  (function() {
+    const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const theme = storedTheme || 'auto';
+
+    // Safe: These are hardcoded SVG paths, not user input
+    const themeIcons = {
+      auto: '<path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z"/>',
+      light: '<path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>',
+      dark: '<path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.4 6.35,17.41C9.37,20.43 14,20.54 17.33,17.97Z"/>'
+    };
+
+    var themeLabels = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+
+    var buttons = document.querySelectorAll('starlight-theme-select button');
+    buttons.forEach(function(button) {
+      button.dataset.theme = theme;
+      var icon = button.querySelector('.theme-icon');
+      if (icon) {
+        var svgContent = themeIcons[theme];
+        while (icon.firstChild) icon.removeChild(icon.firstChild);
+        var temp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        temp.innerHTML = svgContent;
+        while (temp.firstChild) icon.appendChild(temp.firstChild);
+      }
+      button.setAttribute('aria-label', 'Theme: ' + themeLabels[theme]);
+      button.style.visibility = 'visible';
+    });
+  })();
+</script><script>
+  if (typeof StarlightThemeProvider !== 'undefined' && StarlightThemeProvider.updatePickers) {
+    StarlightThemeProvider.updatePickers();
+  }
+</script></div></div></section><section id="celestia-sidebar-panel-1" role="tabpanel" aria-labelledby="celestia-sidebar-tab-1" data-astro-cid-pxl6qbeh><sl-sidebar-state-persist data-hash="16gnzxe" data-astro-cid-ln6lnlro="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-3ybit6s4><li data-astro-cid-3ybit6s4><a href="/v0.0/reference/configuration/" class="large" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>Configuration Reference</span></a></li><li data-astro-cid-3ybit6s4><a href="/v0.0/reference/css-variables/" aria-current="page" class="large" data-astro-cid-3ybit6s4><span data-astro-cid-3ybit6s4>CSS Variables</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="flex items-center justify-end gap-2 py-4 print:hidden"><starlight-theme-select data-astro-cid-gw64qwb3="true"><button type="button" class="theme-toggle" aria-label="Toggle theme" data-theme="auto" data-astro-cid-gw64qwb3><svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-astro-cid-gw64qwb3><path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z" data-astro-cid-gw64qwb3></path></svg></button></starlight-theme-select><script>
+  (function() {
+    const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+    const theme = storedTheme || 'auto';
+
+    // Safe: These are hardcoded SVG paths, not user input
+    const themeIcons = {
+      auto: '<path d="M4 6V16H20V6H4ZM20 18H4C2.89 18 2 17.11 2 16V6C2 4.89 2.89 4 4 4H20C21.11 4 22 4.89 22 6V16C22 17.11 21.11 18 20 18ZM23 20H1C0.45 20 0 20.45 0 21S0.45 22 1 22H23C23.55 22 24 21.55 24 21S23.55 20 23 20Z"/>',
+      light: '<path d="M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z"/>',
+      dark: '<path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.4 6.35,17.41C9.37,20.43 14,20.54 17.33,17.97Z"/>'
+    };
+
+    var themeLabels = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+
+    var buttons = document.querySelectorAll('starlight-theme-select button');
+    buttons.forEach(function(button) {
+      button.dataset.theme = theme;
+      var icon = button.querySelector('.theme-icon');
+      if (icon) {
+        var svgContent = themeIcons[theme];
+        while (icon.firstChild) icon.removeChild(icon.firstChild);
+        var temp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        temp.innerHTML = svgContent;
+        while (temp.firstChild) icon.appendChild(temp.firstChild);
+      }
+      button.setAttribute('aria-label', 'Theme: ' + themeLabels[theme]);
+      button.style.visibility = 'visible';
+    });
+  })();
+</script><script>
+  if (typeof StarlightThemeProvider !== 'undefined' && StarlightThemeProvider.updatePickers) {
+    StarlightThemeProvider.updatePickers();
+  }
+</script></div></div></section></celestia-multi-sidebar><script type="module">var e=class extends HTMLElement{#e;#t;constructor(){super(),this.#e=[...this.querySelectorAll(`:scope > section`)],this.#t=[...this.querySelectorAll(`[role="tab"]`)];for(let[e,t]of this.#t.entries())t.addEventListener(`click`,t=>{t.preventDefault(),this.#n(e)}),t.addEventListener(`keydown`,t=>{let n=t.key===`ArrowLeft`?e-1:t.key===`ArrowRight`?e+1:t.key===`Home`?0:t.key===`End`?this.#t.length-1:null;n!==null&&this.#t[n]&&(t.preventDefault(),this.#n(n),this.#t[n]?.focus())});let e=this.querySelector(`select`);e?.addEventListener(`change`,()=>{this.#n(this.#e.findIndex(t=>t.id===e.value))})}#n(e){if(!(e<0)){for(let[t,n]of this.#e.entries())n.hidden=t!==e;for(let[t,n]of this.#t.entries()){let r=t===e;n.setAttribute(`aria-selected`,r?`true`:`false`),n.setAttribute(`tabindex`,r?`0`:`-1`)}}}};customElements.get(`celestia-multi-sidebar`)||customElements.define(`celestia-multi-sidebar`,e);</script></div></div></nav><div class="main-frame" data-astro-cid-ncisetrm><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-yqsews6h><aside class="right-sidebar-container print:hidden" data-astro-cid-yqsews6h><div class="right-sidebar" data-astro-cid-yqsews6h><div class="lg:sl-hidden" data-astro-cid-4lyqnd2q><div class="[&amp;_nav]:backdrop-blur [&amp;_summary]:border-b-(--sl-color-hairline)"><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-nbjr6ahn="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-nbjr6ahn><details id="starlight__mobile-toc" data-astro-cid-nbjr6ahn><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-nbjr6ahn><span class="toggle sl-flex" data-astro-cid-nbjr6ahn>On this page<svg class="caret" data-astro-cid-nbjr6ahn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-ktx5nbar><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-nbjr6ahn></span></summary><div class="dropdown" data-astro-cid-nbjr6ahn><ul class="isMobile" style="--depth: 0;" data-astro-cid-ovuyqigu><li style="--depth: 0;" data-astro-cid-ovuyqigu><a href="#_top" style="--depth: 0;" data-astro-cid-ovuyqigu><span style="--depth: 0;" data-astro-cid-ovuyqigu>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ovuyqigu><a href="#theme-variables" style="--depth: 0;" data-astro-cid-ovuyqigu><span style="--depth: 0;" data-astro-cid-ovuyqigu>Theme Variables</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-ovuyqigu><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#typography" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Typography</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#layout" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Layout</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#accent-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Accent Colors</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#dark-mode-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Dark Mode Colors</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#light-mode-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Light Mode Colors</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><script type="module">var e=customElements.define.bind(customElements);customElements.define=function(t,n,r){t===`starlight-toc`&&customElements.get(t)||e(t,n,r)};</script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-4lyqnd2q><div class="sl-container" data-astro-cid-4lyqnd2q><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-ovuyqigu><li style="--depth: 0;" data-astro-cid-ovuyqigu><a href="#_top" style="--depth: 0;" data-astro-cid-ovuyqigu><span style="--depth: 0;" data-astro-cid-ovuyqigu>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-ovuyqigu><a href="#theme-variables" style="--depth: 0;" data-astro-cid-ovuyqigu><span style="--depth: 0;" data-astro-cid-ovuyqigu>Theme Variables</span></a><ul style="--depth: 1;" data-astro-cid-ovuyqigu><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#typography" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Typography</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#layout" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Layout</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#accent-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Accent Colors</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#dark-mode-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Dark Mode Colors</span></a></li><li style="--depth: 1;" data-astro-cid-ovuyqigu><a href="#light-mode-colors" style="--depth: 1;" data-astro-cid-ovuyqigu><span style="--depth: 1;" data-astro-cid-ovuyqigu>Light Mode Colors</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-yqsews6h><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-zsuzddhp><div class="content-panel" data-astro-cid-rvu6quzu><div class="sl-container" data-astro-cid-rvu6quzu><h1 id="_top" data-astro-cid-c7ql7zvm>CSS Variables</h1><p data-astro-cid-r5kunnjo><svg data-astro-cid-r5kunnjo="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-color: var(--sl-color-orange-high);--sl-icon-size: 1em;" data-astro-cid-ktx5nbar><path d="M11.328 0.198L11.328 0.198L12.924 0.198Q13.260 0.240 13.848 0.303Q14.436 0.366 14.772 0.450L14.772 0.450Q17.124 1.038 19.098 2.424L19.098 2.424Q20.694 3.642 21.576 5.028L21.576 5.028Q23.298 7.296 23.676 10.278L23.676 10.278Q23.676 10.404 23.739 10.698Q23.802 10.992 23.802 11.202L23.802 11.202L23.802 12.924Q23.760 13.176 23.697 13.659Q23.634 14.142 23.550 14.352L23.550 14.352Q22.920 16.914 21.597 18.804Q20.274 20.694 18.048 22.122L18.048 22.122Q16.788 22.794 15.822 23.130L15.822 23.130Q14.604 23.592 13.428 23.676L13.428 23.676Q13.302 23.676 13.050 23.739Q12.798 23.802 12.672 23.802L12.672 23.802L10.950 23.802Q10.698 23.760 10.215 23.697Q9.732 23.634 9.522 23.550L9.522 23.550Q6.960 22.920 5.070 21.597Q3.180 20.274 1.752 18.048L1.752 18.048Q1.080 16.788 0.744 15.822L0.744 15.822Q0.282 14.604 0.198 13.428L0.198 13.428Q0.282 13.344 0.240 13.071Q0.198 12.798 0.198 12.672L0.198 12.672L0.198 11.076Q0.240 10.740 0.303 10.152Q0.366 9.564 0.450 9.228L0.450 9.228Q1.038 6.876 2.424 4.902L2.424 4.902Q3.642 3.138 5.952 1.752L5.952 1.752Q8.052 0.492 10.278 0.324L10.278 0.324Q10.488 0.324 10.824 0.261Q11.160 0.198 11.328 0.198ZM2.172 12.252L2.172 12.252Q2.214 14.898 3.579 17.124Q4.944 19.350 7.212 20.673Q9.480 21.996 12.168 21.975Q14.856 21.954 17.145 20.589Q19.434 19.224 20.736 16.872Q22.038 14.520 21.996 11.748L21.996 11.748Q21.912 9.144 20.526 6.918Q19.140 4.692 16.872 3.432L16.872 3.432Q14.478 2.088 11.748 2.172L11.748 2.172Q9.144 2.214 6.918 3.558Q4.692 4.902 3.432 7.170L3.432 7.170Q2.088 9.522 2.172 12.252ZM12.546 11.958L12.546 12Q12.672 11.874 12.987 11.685Q13.302 11.496 13.428 11.328L13.428 11.328Q15.822 9.774 16.872 8.976L16.872 8.976L16.998 8.892Q17.124 8.808 17.124 8.724L17.124 8.724Q17.292 8.514 17.565 8.577Q17.838 8.640 18.027 8.829Q18.216 9.018 18.174 9.291Q18.132 9.564 17.922 9.774L17.922 9.774L15.780 11.244Q14.352 12.210 13.722 12.798L13.722 12.798L12.252 13.848Q11.958 14.016 11.643 13.890Q11.328 13.764 11.328 13.428L11.328 13.428L11.328 4.902Q11.328 4.272 11.874 4.272L11.874 4.272Q12.084 4.146 12.315 4.314Q12.546 4.482 12.546 4.776L12.546 4.776L12.546 12L12.546 11.958Z"/></svg><span data-astro-cid-r5kunnjo>This content is for v0.0. Switch to the <a href=/reference/css-variables/>latest version</a> for up-to-date documentation.</span></p></div></div><div class="content-panel" data-astro-cid-rvu6quzu><div class="sl-container" data-astro-cid-rvu6quzu><div class="sl-markdown-content"><h2 id="theme-variables">Theme Variables</h2>
+<h3 id="typography">Typography</h3>
+<div data-celestia-code-container="" class="not-content relative overflow-hidden [&#x26;_pre]:relative [&#x26;_celestia-code-copy-button]:opacity-0 [&#x26;:hover_celestia-code-copy-button]:opacity-100 border border-solid border-(--sl-color-gray-5) rounded-md"><pre class="astro-code astro-code-themes one-light github-dark-dimmed" style="--shiki-light:#383A42;--shiki-dark:#adbac7;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#22272e; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#6CB6FF">  font-size</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">14</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">px</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-font</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#50A14F;--shiki-dark:#96D0FF">"Inter"</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">system-ui</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">sans-serif</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-body</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">0.9</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h1</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">1.45</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h2</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">1.2</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h3</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">1.05</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h4</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">0.95</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h5</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">0.85</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-h6</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">0.8</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-text-code</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">0.8</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span></code></pre><celestia-code-copy-button type="button" data-code=":root {
+  font-size: 14px;
+  --sl-font: &#x22;Inter&#x22;, system-ui, sans-serif;
+  --sl-text-body: 0.9rem;
+  --sl-text-h1: 1.45rem;
+  --sl-text-h2: 1.2rem;
+  --sl-text-h3: 1.05rem;
+  --sl-text-h4: 0.95rem;
+  --sl-text-h5: 0.85rem;
+  --sl-text-h6: 0.8rem;
+  --sl-text-code: 0.8rem;
+}" title="Copy code" aria-label="Copy code" class="absolute top-2 right-2 m-0 size-6 rounded border border-solid border-(--sl-color-gray-5) bg-gray-100/30 p-1 text-black backdrop-blur-sm transition hover:bg-gray-200/50 active:scale-90 dark:bg-gray-600/30 dark:text-white hover:dark:bg-gray-500/50"></celestia-code-copy-button></div>
+<h3 id="layout">Layout</h3>
+<div data-celestia-code-container="" class="not-content relative overflow-hidden [&#x26;_pre]:relative [&#x26;_celestia-code-copy-button]:opacity-0 [&#x26;:hover_celestia-code-copy-button]:opacity-100 border border-solid border-(--sl-color-gray-5) rounded-md"><pre class="astro-code astro-code-themes one-light github-dark-dimmed" style="--shiki-light:#383A42;--shiki-dark:#adbac7;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#22272e; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-content-width</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">55</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-sidebar-width</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">17</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">rem</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span></code></pre><celestia-code-copy-button type="button" data-code=":root {
+  --sl-content-width: 55rem;
+  --sl-sidebar-width: 17rem;
+}" title="Copy code" aria-label="Copy code" class="absolute top-2 right-2 m-0 size-6 rounded border border-solid border-(--sl-color-gray-5) bg-gray-100/30 p-1 text-black backdrop-blur-sm transition hover:bg-gray-200/50 active:scale-90 dark:bg-gray-600/30 dark:text-white hover:dark:bg-gray-500/50"></celestia-code-copy-button></div>
+<h3 id="accent-colors">Accent Colors</h3>
+<div data-celestia-code-container="" class="not-content relative overflow-hidden [&#x26;_pre]:relative [&#x26;_celestia-code-copy-button]:opacity-0 [&#x26;:hover_celestia-code-copy-button]:opacity-100 border border-solid border-(--sl-color-gray-5) rounded-md"><pre class="astro-code astro-code-themes one-light github-dark-dimmed" style="--shiki-light:#383A42;--shiki-dark:#adbac7;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#22272e; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#A0A1A7;--shiki-light-font-style:italic;--shiki-dark:#768390;--shiki-dark-font-style:inherit">/* Dark mode (default) */</span></span>
+<span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent-low</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">color-mix</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#383A42;--shiki-dark:#F69D50">in</span><span style="--shiki-light:#383A42;--shiki-dark:#F69D50"> oklch</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">fb923c</span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF"> 15</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">%</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">030712</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">fb923c</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent-high</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">fb923c</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#A0A1A7;--shiki-light-font-style:italic;--shiki-dark:#768390;--shiki-dark-font-style:inherit">/* Light mode */</span></span>
+<span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#A626A4;--shiki-dark:#ADBAC7">[</span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">data-theme</span><span style="--shiki-light:#383A42;--shiki-dark:#F47067">=</span><span style="--shiki-light:#50A14F;--shiki-dark:#96D0FF">"light"</span><span style="--shiki-light:#A626A4;--shiki-dark:#ADBAC7">]</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent-low</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">color-mix</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#383A42;--shiki-dark:#F69D50">in</span><span style="--shiki-light:#383A42;--shiki-dark:#F69D50"> oklch</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">c2410c</span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF"> 10</span><span style="--shiki-light:#986801;--shiki-dark:#F47067">%</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">, </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">f3f4f6</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">c2410c</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-accent-high</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">#</span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">c2410c</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span></code></pre><celestia-code-copy-button type="button" data-code="/* Dark mode (default) */
+:root {
+  --sl-color-accent-low: color-mix(in oklch, #fb923c 15%, #030712);
+  --sl-color-accent: #fb923c;
+  --sl-color-accent-high: #fb923c;
+}
+
+/* Light mode */
+:root[data-theme=&#x22;light&#x22;] {
+  --sl-color-accent-low: color-mix(in oklch, #c2410c 10%, #f3f4f6);
+  --sl-color-accent: #c2410c;
+  --sl-color-accent-high: #c2410c;
+}" title="Copy code" aria-label="Copy code" class="absolute top-2 right-2 m-0 size-6 rounded border border-solid border-(--sl-color-gray-5) bg-gray-100/30 p-1 text-black backdrop-blur-sm transition hover:bg-gray-200/50 active:scale-90 dark:bg-gray-600/30 dark:text-white hover:dark:bg-gray-500/50"></celestia-code-copy-button></div>
+<h3 id="dark-mode-colors">Dark Mode Colors</h3>
+<div data-celestia-code-container="" class="not-content relative overflow-hidden [&#x26;_pre]:relative [&#x26;_celestia-code-copy-button]:opacity-0 [&#x26;:hover_celestia-code-copy-button]:opacity-100 border border-solid border-(--sl-color-gray-5) rounded-md"><pre class="astro-code astro-code-themes one-light github-dark-dimmed" style="--shiki-light:#383A42;--shiki-dark:#adbac7;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#22272e; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-white</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">white</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-1</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-200</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-2</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-300</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-3</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-400</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-4</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-600</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-5</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-700</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-6</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-800</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-black</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-950</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span></code></pre><celestia-code-copy-button type="button" data-code=":root {
+  --sl-color-white: white;
+  --sl-color-gray-1: var(--color-gray-200);
+  --sl-color-gray-2: var(--color-gray-300);
+  --sl-color-gray-3: var(--color-gray-400);
+  --sl-color-gray-4: var(--color-gray-600);
+  --sl-color-gray-5: var(--color-gray-700);
+  --sl-color-gray-6: var(--color-gray-800);
+  --sl-color-black: var(--color-gray-950);
+}" title="Copy code" aria-label="Copy code" class="absolute top-2 right-2 m-0 size-6 rounded border border-solid border-(--sl-color-gray-5) bg-gray-100/30 p-1 text-black backdrop-blur-sm transition hover:bg-gray-200/50 active:scale-90 dark:bg-gray-600/30 dark:text-white hover:dark:bg-gray-500/50"></celestia-code-copy-button></div>
+<h3 id="light-mode-colors">Light Mode Colors</h3>
+<div data-celestia-code-container="" class="not-content relative overflow-hidden [&#x26;_pre]:relative [&#x26;_celestia-code-copy-button]:opacity-0 [&#x26;:hover_celestia-code-copy-button]:opacity-100 border border-solid border-(--sl-color-gray-5) rounded-md"><pre class="astro-code astro-code-themes one-light github-dark-dimmed" style="--shiki-light:#383A42;--shiki-dark:#adbac7;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#22272e; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">:root</span><span style="--shiki-light:#A626A4;--shiki-dark:#ADBAC7">[</span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">data-theme</span><span style="--shiki-light:#383A42;--shiki-dark:#F47067">=</span><span style="--shiki-light:#50A14F;--shiki-dark:#96D0FF">"light"</span><span style="--shiki-light:#A626A4;--shiki-dark:#ADBAC7">]</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7"> {</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-white</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-900</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-1</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-800</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-2</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-700</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-3</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-500</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-4</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-400</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-5</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-300</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-gray-6</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#0184BC;--shiki-dark:#6CB6FF">var</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">(</span><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">--color-gray-200</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">);</span></span>
+<span class="line"><span style="--shiki-light:#E45649;--shiki-dark:#F69D50">  --sl-color-black</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">: </span><span style="--shiki-light:#986801;--shiki-dark:#6CB6FF">white</span><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">;</span></span>
+<span class="line"><span style="--shiki-light:#383A42;--shiki-dark:#ADBAC7">}</span></span></code></pre><celestia-code-copy-button type="button" data-code=":root[data-theme=&#x22;light&#x22;] {
+  --sl-color-white: var(--color-gray-900);
+  --sl-color-gray-1: var(--color-gray-800);
+  --sl-color-gray-2: var(--color-gray-700);
+  --sl-color-gray-3: var(--color-gray-500);
+  --sl-color-gray-4: var(--color-gray-400);
+  --sl-color-gray-5: var(--color-gray-300);
+  --sl-color-gray-6: var(--color-gray-200);
+  --sl-color-black: white;
+}" title="Copy code" aria-label="Copy code" class="absolute top-2 right-2 m-0 size-6 rounded border border-solid border-(--sl-color-gray-5) bg-gray-100/30 p-1 text-black backdrop-blur-sm transition hover:bg-gray-200/50 active:scale-90 dark:bg-gray-600/30 dark:text-white hover:dark:bg-gray-500/50"></celestia-code-copy-button></div></div><script type="module">var e=class extends HTMLElement{constructor(){super()}connectedCallback(){let e=()=>{let e=t===`ready`?`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></g></svg>
+`:`<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"/></svg>
+`;this.innerHTML=`<span class="w-full h-full block [&_svg]:w-full [&_svg]:h-full">`+e+`</span>`},t=`ready`;e(),this.addEventListener(`click`,()=>{if(t===`ready`){t=`success`,e();let n=this.dataset.code||``;navigator.clipboard.writeText(n),setTimeout(()=>{t=`ready`,e()},1500)}})}};customElements.define(`celestia-code-copy-button`,e);</script><script type="module" src="/_astro/MarkdownContent.astro_astro_type_script_index_0_lang.agMhH0IO.js"></script><footer class="sl-flex" data-astro-cid-gsid36ki><div class="meta sl-flex" data-astro-cid-gsid36ki></div><div class="flex min-w-full flex-row items-stretch justify-between gap-2 px-1 pt-0 pb-6 print:hidden" dir="ltr"><a href="/v0.0/reference/configuration/" rel="prev" data-side="left" class="group m-0 flex items-center justify-end gap-2 rounded-xl p-2 font-medium text-(--sl-color-gray-2) no-underline transition hover:text-(--sl-color-white) md:text-lg [[rel='next']]:flex-row [[rel='prev']]:flex-row-reverse"><span>Configuration Reference</span><svg width="1em" height="1em" viewBox="0 0 24 24" class="block min-h-5 min-w-5 transition group-hover:-translate-x-1"><!-- Icon from Lucide by Lucide Contributors - https://github.com/lucide-icons/lucide/blob/main/LICENSE --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6" /></svg></a><div class="flex-1"></div></div></footer></div></div></main></div></div></div></div></body></html>
